@@ -1,506 +1,817 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Producent Wieszaków i Szpul - Dolny Śląsk</title>
-    <link rel="icon" type="image/x-icon" href="/static/favicon.png">
+
+    <title>Producent Wieszaków i Szpul - OLPLAST</title>
+
     <meta name="description"
           content="Produkcja wieszaków i szpul z tworzyw z recyklingu. Zakład w Błażkowej koło Lubawki. Kontakt: +48 504 639 001.">
-    <link rel="stylesheet" href="/output.css">
+
+    <link rel="icon" type="image/x-icon" href="/static/favicon.png">
     <link rel="canonical" href="https://olplast-produkcja.pl/">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&display=swap"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
     <style>
         html {
             scroll-behavior: smooth;
         }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Navbar */
+        .navbar-fixed {
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        /* Odstęp dla sekcji pod fixed navbar */
+        section[id] {
+            scroll-margin-top: 110px;
+        }
+
+        /* Galerie */
+        .product-carousel {
+            display: flex;
+            width: 100%;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .product-carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .product-carousel .carousel-item {
+            flex: 0 0 100%;
+            width: 100%;
+            scroll-snap-align: start;
+        }
+
+        .product-carousel img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+        }
+
+        .gallery-button {
+            opacity: 0.8;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .gallery-button:hover {
+            opacity: 1;
+            transform: scale(1.08);
+        }
+
+        /* Karty */
+        .product-card {
+            background: #1f2937;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .product-card:hover {
+            border-color: rgba(148,163,184,0.5);
+            transform: translateY(-3px);
+        }
+
+        /* Menu mobilne */
+        .mobile-menu {
+            background: rgba(15, 23, 42, 0.98);
+        }
     </style>
 </head>
-<body class="bg-gray-900 text-white" style="font-family: 'JetBrains Mono'">
 
-<nav class="sticky top-0 shadow bg-blue-950/80 backdrop-blur-xl px-4 sm:px-0">
-    <div class="container flex flex-wrap sm:w-vw-80 mx-auto py-5 justify-start sm:justify-around">
-        <a class="text-5xl font-extrabold" href="#">OLPLAST</a>
-        <ul class="flex text-xl items-bottom mt-2">
-            <li class="me-3">
-                <a class=" text-xl hover:font-bold ease-in-out duration-300" href="#wieszaki">wieszaki</a>
-            </li>
-            <li class="me-3">
-                <a class="font-light text-xl font-light hover:font-bold ease-in-out duration-300" href="#szpule">szpule</a>
-            </li>
-            <li class="me-3">
-                <a class="font-light text-xl hover:font-bold ease-in-out duration-300" href="#ringi">ringi</a>
-            </li>
-            <li class="me-3">
-                <a class="font-light text-xl hover:font-bold ease-in-out duration-300" href="#kontakt">kontakt</a>
-            </li>
-        </ul>
-        <ul class="flex text-sm mt-2">
-            <li class="me-3">
-                <a href="index.html">Polski</a>
-            </li>
-            <li class="me-3">
-                <a href="index_cz.html">Čeština</a>
-            </li>
-            <li class="me-3">
-                <a href="index_en.html">English</a>
-            </li>
-        </ul>
+<body class="bg-gray-900 text-white pt-24">
+
+<!-- NAVBAR -->
+
+<nav class="navbar-fixed fixed top-0 left-0 right-0 z-50 shadow-lg">
+
+    <div class="container mx-auto px-4 py-4 max-w-7xl">
+
+        <div class="flex items-center justify-between gap-4">
+
+            <a href="#" class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                OLPLAST
+            </a>
+
+            <!-- Menu desktop -->
+
+            <ul class="hidden md:flex items-center gap-6 text-base">
+                <li><a class="hover:text-blue-300 transition" href="#wieszaki">wieszaki</a></li>
+                <li><a class="hover:text-blue-300 transition" href="#szpule">szpule</a></li>
+                <li><a class="hover:text-blue-300 transition" href="#ringi">ringi</a></li>
+                <li><a class="hover:text-blue-300 transition" href="#kontakt">kontakt</a></li>
+            </ul>
+
+            <!-- Języki desktop -->
+
+            <div class="hidden md:flex gap-3 text-sm text-gray-300">
+                <a href="index.html" class="hover:text-white">PL</a>
+                <a href="index_cz.html" class="hover:text-white">CZ</a>
+                <a href="index_en.html" class="hover:text-white">EN</a>
+            </div>
+
+            <!-- Menu mobilne -->
+
+            <div class="dropdown dropdown-end md:hidden">
+
+                <button tabindex="0"
+                        class="btn btn-ghost btn-circle"
+                        aria-label="Otwórz menu">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke="currentColor"
+                         class="w-7 h-7">
+
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M4 6h16M4 12h16M4 18h16"/>
+
+                    </svg>
+
+                </button>
+
+                <ul tabindex="0"
+                    class="menu dropdown-content mobile-menu rounded-box z-50 mt-4 w-56 p-3 shadow-xl">
+
+                    <li><a href="#wieszaki">Wieszaki</a></li>
+                    <li><a href="#szpule">Szpule</a></li>
+                    <li><a href="#ringi">Ringi</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
+
+                    <li class="menu-title mt-2">Język</li>
+
+                    <li><a href="index.html">Polski</a></li>
+                    <li><a href="index_cz.html">Čeština</a></li>
+                    <li><a href="index_en.html">English</a></li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
     </div>
+
 </nav>
-<div class="container w-vw-80 mx-auto px-4 sm:px-0">
-    <div class="my-5 p-5 rounded-3xl bg-gray-800/50 border border-dashed border-gray-500">
-        <header class="text-start">
-            <h1 class="font-extrabold text-2xl">
-                Producent wieszaków i szpul z tworzyw oryginalnych oraz z recyklingu
-            </h1>
-            <p class="mt-5">Solidne produkty z Błażkowej, międzynarodowa obsługa hurtowa.</p>
-            <p class="mt-5">Lokalizacja: Błażkowa 44a 58-420 Lubawka (województwo dolnośląskie)</p>
-            <div class="flex gap-5">
-                <p class="mt-5">Telefon: <span class="font-extrabold">+48504639001</span>  </p>
-                <p class="mt-5">Email: <span class="font-extrabold">olplast@vp.pl</span> </p>
-            </div>
-        </header>
-    </div>
 
-    <div class="my-5 grid gap-3">
-        <h2 id="wieszaki" class="text-4xl font-extrabold"><b>Wieszaki</b></h2>
-        <p class="text-l">Dostarczamy wytrzymałe wieszaki pościelowe i odzieżowe, wykonane z wysokiej klasy tworzyw
-            pierwotnych oraz regranulatów. Nasze produkty łączą idealnie gładkie wykończenie z wysoką odpornością na
-            pękanie. Dzięki ekologicznemu procesowi produkcji stanowią doskonały wybór dla hurtowni, producentów
-            tekstyliów, sklepów oraz pralni.</p>
-        <hr>
-    </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div class="col-span-1">
-            <div class="card shadow-lg">
-                <div class="card-body">
-                    <img src="static/o1.webp" class="rounded-2xl p-1" alt="Wieszak plastikowy O1 - producent OLPLAST"
-                         style="width: 100%;">
-                    <div class="p-2">
-                        <b class="fs-3">Wieszak O1</b>
-                        <p class="mt-1 mb-2 text-secondary" style="font-size: 0.9rem;">Prostokątny uchwyt do lekkich
-                            koców i narzut, zapewniający estetyczną ekspozycję bez zagnieceń materiału</p>
+<main class="container max-w-7xl mx-auto px-4">
+
+    <!-- INTRO -->
+
+    <header class="my-8 p-6 sm:p-8 rounded-3xl bg-gray-800/60 border border-dashed border-gray-600">
+
+        <h1 class="font-extrabold text-2xl sm:text-3xl">
+            Producent wieszaków i szpul z tworzyw oryginalnych oraz z recyklingu
+        </h1>
+
+        <p class="mt-5 text-gray-300">
+            Solidne produkty z Błażkowej, międzynarodowa obsługa hurtowa.
+        </p>
+
+        <p class="mt-3 text-gray-300">
+            Lokalizacja: Błażkowa 44a, 58-420 Lubawka (województwo dolnośląskie)
+        </p>
+
+
+        <div class="flex flex-col sm:flex-row sm:gap-8 mt-4">
+
+            <p>
+                Telefon:
+                <a href="tel:+48504639001" class="font-bold hover:text-blue-300">
+                    +48 504 639 001
+                </a>
+            </p>
+
+            <p>
+                Email:
+                <a href="mailto:olplast@vp.pl" class="font-bold hover:text-blue-300">
+                    olplast@vp.pl
+                </a>
+            </p>
+
+
+        </div>
+
+        <p class="mt-3 text-gray-300">
+            Przy zamówieniach hurtowych oferujemy możliwość wykonania nowej formy wtryskowej, umożliwiającej realizację indywidualnych projektów i produktów dostosowanych do potrzeb klienta. Zapewniamy również możliwość doboru surowca oraz personalizacji koloru wyrobów zgodnie z oczekiwaniami zamawiającego.
+        </p>
+    </header>
+
+
+    <!-- WIESZAKI -->
+
+    <section id="wieszaki" class="my-12">
+
+        <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">
+            Wieszaki
+        </h2>
+
+        <p class="text-gray-300 leading-relaxed mb-6">
+            Dostarczamy wytrzymałe wieszaki pościelowe i odzieżowe,
+            wykonane z wysokiej klasy tworzyw pierwotnych oraz regranulatów.
+            Nasze produkty łączą idealnie gładkie wykończenie z wysoką
+            odpornością na pękanie. Dzięki ekologicznemu procesowi produkcji
+            stanowią doskonały wybór dla hurtowni, producentów tekstyliów,
+            sklepów oraz pralni.
+        </p>
+
+        <div class="border-b border-gray-700 mb-6"></div>
+
+        <div id="hangers-grid"
+             class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        </div>
+
+    </section>
+
+
+    <!-- SZPULE -->
+
+    <section id="szpule" class="my-16">
+
+        <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">
+            Szpule
+        </h2>
+
+        <p class="text-gray-300 leading-relaxed mb-6">
+            Szpule przemysłowe OLPLAST to gwarancja stabilności nawoju.
+            Wykonane metodą wtrysku z tworzyw sztucznych, sprawdzają się
+            przy produkcji różnego typu łańcuchów i sznurków oraz w przemyśle
+            tekstylnym. Oferujemy różne średnice zewnętrzne i szerokości
+            ringu, dostosowane do wymagań technicznych klienta.
+        </p>
+
+        <div class="border-b border-gray-700 mb-6"></div>
+
+        <div id="spools-grid"
+             class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        </div>
+
+    </section>
+
+
+    <!-- RINGI -->
+
+    <section id="ringi" class="my-16">
+
+        <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">
+            Ringi
+        </h2>
+
+        <div class="border-b border-gray-700 mb-6"></div>
+
+        <div id="rings-grid"
+             class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        </div>
+
+    </section>
+
+
+    <!-- KONTAKT -->
+
+    <section id="kontakt" class="my-16">
+
+        <h2 class="font-bold text-3xl mb-4">
+            Kontakt i zamówienia
+        </h2>
+
+        <div class="border-b border-gray-700 mb-6"></div>
+
+        <div class="card bg-gray-800 shadow-xl rounded-3xl">
+
+            <div class="card-body">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                    <div class="p-3 grid gap-4 content-start">
+
                         <p>
-                            Wymiary wewnętrzne:<br>
-                            Szerokość: <b>230mm</b><br>
-                            Wysokość: <b>45mm</b>
+                            <b>Produkcja:</b>
+                            Błażkowa (koło Lubawki), woj. dolnośląskie
                         </p>
-                    </div>
-                </div>
-            </div>
-        </div>
 
-        <div class="card shadow-lg col-span-1">
-            <div class="card-body">
-                <img src="static/o2.webp" class="rounded-2xl p-1" alt="Wieszak plastikowy O2 - producent OLPLAST"
-                     style="width: 100%;">
-                <div class="p-2">
-                    <b class="fs-3">Wieszak O2</b>
-                    <p class="mt-1 mb-2 text-secondary" style="font-size: 0.9rem;">Mała zawieszka do ręczników
-                        kąpielowych i zestawów kuchennych, idealna do pakowania w komplety.</p>
-                    <p>
-                        Wymiary wewnętrzne:<br>
-                        Szerokość: <b>180mm</b><br>
-                        Wysokość: <b>20mm</b>
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <div class="card shadow-lg col-span-1">
-            <div class="card-body">
-                <img src="static/o3.webp" class="rounded-2xl p-1" alt="Wieszak plastikowy O3 - producent OLPLAST"
-                     style="width: 100%;">
-                <div class="p-2">
-                    <b class="fs-3">Wieszak O3</b>
-                    <p class="mt-1 mb-2 text-secondary" style="font-size: 0.9rem;">Solidny, szeroki wieszak na
-                        ciężkie koce i pledy, wykonany z wytrzymałego czarnego regranulatu.</p>
-                    <p>
-                        Wymiary wewnętrzne:<br>
-                        Szerokość: <b>250mm</b><br>
-                        Wysokość: <b>50mm</b><br>
-                        <br>
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <div class="card shadow-lg col-span-1">
-            <div class="card-body">
-                <img src="static/o4.webp" class="rounded-2xl p-1" alt="Wieszak plastikowy O4 - producent OLPLAST"
-                     style="width: 100%;">
-                <div class="p-2">
-                    <b class="fs-3">Wieszak O4</b>
-                    <p class="mt-1 mb-2 text-secondary" style="font-size: 0.9rem;">Klasyczna rama na np. ręczniki
-                        hotelowe, stabilnie utrzymująca grubą strukturę frotte.</p>
-                    <p>
-                        Wymiary wewnętrzne:<br>
-                        Szerokość: <b>240mm</b><br>
-                        Wysokość: <b>50mm</b><br>
-                        <br>
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <div class="card shadow-lg col-span-1">
-            <div class="card-body">
-                <img src="static/o5.webp" class="rounded-2xl p-1" alt="Wieszak plastikowy O5 - producent OLPLAST"
-                     style="width: 100%;">
-                <div class="p-2">
-                    <b class="fs-3">Wieszak O5</b>
-                    <p class="mt-1 mb-2 text-secondary" style="font-size: 0.9rem;">Niskoprofilowy uchwyt do cienkich
-                        kocyków dziecięcych lub poszewek dekoracyjnych.</p> <br>
-                    <p>
-                        Wymiary wewnętrzne:<br>
-                        Szerokość: <b>240mm</b><br>
-                        Wysokość: <b>30mm</b>
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <div class="card shadow-lg col-span-1">
-            <div class="card-body">
-                <img src="static/o6.webp" class="rounded-2xl p-1" alt="Wieszak plastikowy O6 - producent OLPLAST"
-                     style="width: 100%;">
-                <div class="p-2">
-                    <b class="fs-3">Wieszak O6</b>
-                    <p class="mt-1 mb-2 text-secondary" style="font-size: 0.9rem;">Sztywna zawieszka do tekstyliów
-                        domowych o gładkiej strukturze, odporna.</p> <br>
-                    <p>
-                        Wymiary wewnętrzne:<br>
-                        Szerokość: <b>180mm</b><br>
-                        Wysokość: <b>40mm</b>
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <div class="card shadow-lg col-span-1">
-            <div class="card-body">
-                <img src="static/o7.webp" class="rounded-2xl p-1" alt="Wieszak plastikowy O7 - producent OLPLAST"
-                     style="width: 100%;">
-                <div class="p-2">
-                    <b class="fs-3">Wieszak O7</b>
-                    <p class="mt-1 mb-2 text-secondary" style="font-size: 0.9rem;">Najmniejszy model uchwytu, dedykowany
-                        do ściereczek, mniejszych ręczników lub próbek materiałów. <br></p>
-                    <p>
-                        Wymiary wewnętrzne:<br>
-                        Szerokość: <b>160mm</b><br>
-                        Wysokość: <b>15mm</b>
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="mt-22 grid gap-3">
-        <h2 id="szpule" class="text-4xl font-extrabold"><b>Szpule</b></h2>
-        <p class="p-2 fs-5">Szpule przemysłowe OLPLAST to gwarancja stabilności nawoju. Wykonane metodą wtrysku z
-            tworzyw
-            sztucznych, sprawdzają się przy produkcji różnego typu łańcuchów i sznurków oraz w przemyśle tekstylnym.
-            Oferujemy różne średnice zewnętrzne i szerokości ringu, dostosowane do wymagań technicznych klienta.</p>
-        <hr>
-    </div>
-
-    <div class="grid gap-5 grid-cols-1 sm:grid-cols-4 mt-5">
-
-        <div class="col-span-1">
-            <div class="card">
-                <div class="card-body">
-                    <div class="flex rounded-2xl overflow-scroll">
-
-                        <img src="static/sz11.webp"
-                             alt="Szpula plastikowa przemysłowa 65mm - Dolny Śląsk">
-
-                        <img src="static/sz12.webp"
-                             alt="Szpula plastikowa przemysłowa 65mm - Dolny Śląsk">
-
-                    </div>
-                    <div class="p-2">
-                        <b class="fs-3">Szpula 1</b>
-                        <p class="mt-1 mb-2 text-secondary" style="font-size: 0.9rem;">Uniwersalna szpula do nawoju
-                            lamówek,
-                            tasiemek wykończeniowych oraz sznurków do koców. <br></p>
                         <p>
-                            Wymiary:<br>
-                            Średnica zewnętrzna: <b>85mm</b><br>
-                            Średnica wewnętrzna: <b>65mm</b><br>
-                            Szerokość ringu: <b>40mm</b>
+                            <b>Telefon:</b>
+                            <a href="tel:+48504639001" class="hover:text-blue-300">
+                                +48 504 639 001
+                            </a>
                         </p>
+
+                        <p>
+                            <b>Email:</b>
+                            <a href="mailto:olplast@vp.pl" class="hover:text-blue-300">
+                                olplast@vp.pl
+                            </a>
+                        </p>
+
+                        <p>
+                            <b>Dostawa:</b>
+                            Przesyłki kurierskie i paletowe na terenie całego
+                            kraju lub odbiór osobisty w zakładzie.
+                        </p>
+
+                        <h3 class="font-bold text-2xl mt-5">
+                            Dlaczego OLPLAST?
+                        </h3>
+
+                        <p class="text-gray-300 leading-relaxed">
+                            Jesteśmy lokalnym, polskim producentem z Błażkowej.
+                            Wybierając nasze produkty, kupujesz bezpośrednio
+                            u źródła - bez pośredników i zbędnych marż.
+                            Każdy wieszak i każda szpula powstaje z dbałością
+                            o jakość, przy zachowaniu troski o ekologię dzięki
+                            wykorzystaniu tworzyw z recyklingu.
+                        </p>
+
                     </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-span-1">
-            <div class="card">
-                <div class="flex overflow-scroll rounded-2xl">
-                    <img src="static/sz21.webp"
-                         alt="Szpula plastikowa przemysłowa 65mm - Dolny Śląsk">
 
-                    <img src="static/sz22.webp"
-                         alt="Szpula plastikowa przemysłowa 65mm - Dolny Śląsk">
-                </div>
-                <div class="p-2">
-                    <b class="fs-3">Szpula 2</b>
-                    <p class="mt-1 mb-2 text-secondary" style="font-size: 0.9rem;">Model z wąskim ringiem, ułatwiający
-                        precyzyjne nawijanie nici szwalniczych i gum pasmanteryjnych. <br></p>
-                    <p>
-                        Wymiary:<br>
-                        Średnica zewnętrzna: <b>85mm</b><br>
-                        Średnica wewnętrzna: <b>65mm</b><br>
-                        Szerokość ringu: <b>25mm</b>
-                    </p>
-                </div>
-            </div>
-        </div>
-        <div class="col-span-1">
-            <div class="flex rounded-2xl overflow-scroll">
-                <img src="static/sz31.webp"
-                     alt="Szpula plastikowa przemysłowa 55mm - Dolny Śląsk">
+                    <div class="w-full">
 
-                <img src="static/sz32.webp"
-                     alt="Szpula plastikowa przemysłowa 55mm - Dolny Śląsk">
-            </div>
-            <div class="p-2">
-                <b class="fs-3">Szpula 3</b>
-                <p class="mt-1 mb-2 text-secondary" style="font-size: 0.9rem;">Szpula z dużym rdzeniem,
-                    chroniąca
-                    delikatne taśmy ozdobne przed trwałym odkształceniem. <br></p>
-                <p>
-                    Wymiary:<br>
-                    Średnica zewnętrzna: <b>85mm</b><br>
-                    Średnica wewnętrzna: <b>55mm</b><br>
-                    Szerokość ringu: <b>40mm</b>
-                </p>
-            </div>
-        </div>
-        <div class="col-span-1">
-            <div class="flex overflow-scroll rounded-2xl">
-                <img src="static/sz41.webp"
-                     alt="Szpula plastikowa przemysłowa 45mm - Dolny Śląsk">
-
-                <img src="static/sz42.webp"
-                     alt="Szpula plastikowa przemysłowa 45mm - Dolny Śląsk">
-            </div>
-
-            <div class="p-2">
-                <b class="fs-3">Szpula 4</b>
-                <p class="mt-1 mb-2 text-secondary" style="font-size: 0.9rem;">Wariant o dużej pojemności,
-                    zaprojektowany dla producentów nici i tasiemek do wykańczania ręczników.</p>
-                <p>
-                    Wymiary:<br>
-                    Średnica zewnętrzna: <b>85mm</b><br>
-                    Średnica wewnętrzna: <b>45mm</b><br>
-                    Szerokość ringu: <b>40mm</b>
-                </p>
-            </div>
-        </div>
-        <div class="col-span-1">
-            <div class="flex overflow-scroll rounded-2xl">
-                <img src="static/sz51.webp" class="d-block w-100 rounded-2"
-                     alt="Szpula plastikowa przemysłowa 180mm - Dolny Śląsk">
-
-                <img src="static/sz52.webp" class="d-block w-100 rounded-2"
-                     alt="Szpula plastikowa przemysłowa 180mm - Dolny Śląsk">
-            </div>
-
-            <div class="p-2">
-                <b class="fs-3">Szpula 5</b>
-                <p class="mt-1 mb-2 text-secondary" style="font-size: 0.9rem;">Przemysłowa czarna szpula do
-                    ciężkich
-                    sznurów technicznych i grubych nici tapicerskich. <br></p> <br>
-                <p>
-                    Wymiary:<br>
-                    Średnica zewnętrzna: <b>180mm</b><br>
-                    <br><br>
-                </p>
-            </div>
-        </div>
-        <div class="col-span-1">
-            <div class="flex overflow-scroll rounded-2xl">
-                <img src="static/sz61.webp" class="d-block w-100 rounded-2"
-                     alt="Szpula plastikowa przemysłowa 125mm - Dolny Śląsk">
-
-                <img src="static/sz62.webp" class="d-block w-100 rounded-2"
-                     alt="Szpula plastikowa przemysłowa 125mm - Dolny Śląsk">
-            </div>
-
-            <div class="p-2">
-                <b class="fs-3">Szpula 6 P125</b>
-                <p class="mt-1 mb-2 text-secondary" style="font-size: 0.9rem;">Standardowa szpula techniczna
-                    P125 do
-                    maszynowego nawoju materiałów pasmanteryjnych. <br></p> <br>
-                <p>
-                    Wymiary:<br>
-                    Średnica zewnętrzna: <b>125mm</b><br>
-                    <br><br>
-                </p>
-            </div>
-        </div>
-        <div class="col-span-1">
-
-
-            <div class="flex overflow-scroll rounded-2xl">
-                <img src="static/sz71.webp" class="d-block w-100 rounded-2"
-                     alt="Szpula plastikowa przemysłowa 100mm - Dolny Śląsk">
-
-                <img src="static/sz72.webp" class="d-block w-100 rounded-2"
-                     alt="Szpula plastikowa przemysłowa 100mm - Dolny Śląsk">
-            </div>
-
-            <div class="p-2">
-                <b class="fs-3">Szpula 7 P100</b>
-                <p class="mt-1 mb-2 text-secondary" style="font-size: 0.9rem;">Wytrzymały model P100, idealny do
-                    przechowywania i transportu taśm poliestrowych. <br></p>
-                <p>
-                    Wymiary:<br>
-                    Średnica zewnętrzna: <b>100mm</b><br>
-                    <br><br>
-                </p>
-            </div>
-        </div>
-        <div class="col-span-1">
-            <div class="flex overflow-scroll rounded-2xl">
-                <img src="static/sz81.webp" class="d-block w-100 rounded-2"
-                     alt="Szpula plastikowa przemysłowa 58mm - Dolny Śląsk">
-
-                <img src="static/sz82.webp" class="d-block w-100 rounded-2"
-                     alt="Szpula plastikowa przemysłowa 58mm - Dolny Śląsk">
-            </div>
-            <div class="p-2">
-                <b class="fs-3">Szpula 8</b>
-                <p class="mt-1 mb-2 text-secondary" style="font-size: 0.9rem;">Biała szpula o gładkich
-                    krawędziach,
-                    bezpieczna dla satynowych wstążek i jedwabnych tasiemek. <br></p>
-                <p>
-                    Wymiary:<br>
-                    Średnica zewnętrzna: <b>135mm</b><br>
-                    Średnica wewnętrzna: <b>58mm</b><br>
-                    Szerokość ringu: <b>28mm</b>
-                </p>
-            </div>
-        </div>
-        <div class="col-span-1">
-            <div class="flex overflow-scroll rounded-2xl">
-                <img src="static/sz91.webp"
-                     alt="Szpula plastikowa przemysłowa 58mm - Dolny Śląsk">
-                <img src="static/sz92.webp"
-                     alt="Szpula plastikowa przemysłowa 58mm - Dolny Śląsk">
-            </div>
-            <div class="p-2">
-                <b class="fs-3">Szpula 9</b>
-                <p class="mt-1 mb-2 text-secondary" style="font-size: 0.9rem;">Kompaktowa szpula pasmanteryjna,
-                    sprawdzająca się w sprzedaży detalicznej i hurtowej. <br></p>
-                <p>
-                    Wymiary:<br>
-                    Średnica zewnętrzna: <b>115mm</b><br>
-                    Średnica wewnętrzna: <b>58mm</b><br>
-                    Szerokość ringu: <b>18mm</b>
-                </p>
-            </div>
-        </div>
-    </div>
-
-
-    <div>
-        <h2 id="ringi" class="mt-5 text-4xl font-bold p-2"><b>Ringi</b></h2>
-        <hr>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-4 gap-5 mt-5">
-        <div class="col-span-1">
-
-            <div class="flex overflow-scroll rounded-2xl">
-                <img src="static/r101.webp" class="d-block w-100 rounded-2"
-                     alt="Ring do szpuli 58mm - OLPLAST">
-
-                <img src="static/r102.webp" class="d-block w-100 rounded-2"
-                     alt="Ring do szpuli 58mm - OLPLAST">
-            </div>
-            <div class="p-2">
-                <b class="fs-3">Ring 10</b>
-                <p>
-                    Wymiary:<br>
-                    Średnica: <b>58mm</b><br>
-                    Szerokość: <b>18mm</b><br>
-                </p>
-            </div>
-
-        </div>
-        <div class="col-span-1">
-            <div class="flex overflow-scroll rounded-2xl">
-                <img src="static/r111.webp" class="d-block w-100 rounded-2"
-                     alt="Ring do szpuli 58mm - OLPLAST">
-
-                <img src="static/r112.webp" class="d-block w-100 rounded-2"
-                     alt="Ring do szpuli 58mm - OLPLAST">
-            </div>
-
-            <div class="p-2">
-                <b class="fs-3">Ring 11</b>
-                <p>
-                    Wymiary:<br>
-                    Średnica: <b>58mm</b><br>
-                    Szerokość: <b>28mm</b><br>
-                </p>
-            </div>
-        </div>
-    </div>
-</div>
-
-</div>
-
-</div>
-</div>
-<div class="container w-vw-80 mx-auto px-4 sm:px-0">
-    <h2 id="kontakt" class="font-bold text-2xl p-2 mt-12"><b>Kontakt i zamówienia</b></h2>
-    <hr>
-    <div class="card shadow-lg rounded-4 mt-3">
-        <div class="card-body">
-            <div class="grid grid-cols-2">
-                <div class="col-span-2 sm:col-span-1 p-3">
-                    <div id="kontakt" class="p-3 rounded grid gap-3">
-                        <p><b>Produkcja:</b> Błażkowa (koło Lubawki), woj. dolnośląskie</p>
-                        <p><b>Telefon:</b> +48 504 639 001</p>
-                        <p><b>Email:</b> olplast@vp.pl</p>
-                        <p><b>Dostawa:</b> Przesyłki kurierskie i paletowe na terenie całego kraju lub odbiór osobisty w
-                            zakładzie.</p>
-
-                        <h3 class="font-bold text-2xl mt-5">Dlaczego OLPLAST?</h3>
-                        <p>Jesteśmy lokalnym, polskim producentem z Błażkowej. Wybierając nasze produkty, kupujesz
-                            bezpośrednio u źródła - bez pośredników i zbędnych marż. Każdy wieszak i każda szpula
-                            powstaje z dbałością o jakość, przy zachowaniu pełnej dbałości o ekologię dzięki
-                            wykorzystaniu tworzyw z recyklingu.</p>
-                    </div>
-                </div>
-                <div class="justify-center col-span-2 sm:col-span-1 p-3">
-                    <iframe class="rounded-3xl p-3" style="max-width: 100%;"
+                        <iframe
+                            class="rounded-3xl w-full min-h-[350px]"
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2524.772169781466!2d15.984154277324505!3d50.74271437164955!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470ef1cf06047cdf%3A0x966005f451457cb5!2sOlplast!5e0!3m2!1spl!2spl!4v1776193102967!5m2!1spl!2spl"
-                            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            style="border:0;"
+                            allowfullscreen
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="text-center p-10 sm:p-12 bg-gray-950/70 text-gray-400">
+
+    <p class="text-white font-bold">
+        Firma Produkcyjno-Handlowa OLPLAST Grzegorz Szczepaniak
+    </p>
+
+    <p class="mt-2">
+        Błażkowa 44a, 58-420 Lubawka (Dolny Śląsk)
+    </p>
+
+    <p class="mt-2">
+        Tel:
+        <a href="tel:+48504639001" class="hover:text-white">
+            +48 504 639 001
+        </a>
+    </p>
+
+    <p class="mt-2">
+        Email:
+        <a href="mailto:olplast@vp.pl" class="hover:text-white">
+            olplast@vp.pl
+        </a>
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    // ========================================
+    // DANE PRODUKTÓW
+    // ========================================
+
+    const hangers = [
+        {
+            name: "Wieszak O1",
+            images: ["o1.webp"],
+            description: "Prostokątny uchwyt do lekkich koców i narzut, zapewniający estetyczną ekspozycję bez zagnieceń materiału.",
+            dimensions: [
+                ["Szerokość", "230mm"],
+                ["Wysokość", "45mm"]
+            ]
+        },
+        {
+            name: "Wieszak O2",
+            images: ["o2.webp"],
+            description: "Mała zawieszka do ręczników kąpielowych i zestawów kuchennych, idealna do pakowania w komplety.",
+            dimensions: [
+                ["Szerokość", "180mm"],
+                ["Wysokość", "20mm"]
+            ]
+        },
+        {
+            name: "Wieszak O3",
+            images: ["o3.webp"],
+            description: "Solidny, szeroki wieszak na ciężkie koce i pledy, wykonany z wytrzymałego czarnego regranulatu.",
+            dimensions: [
+                ["Szerokość", "250mm"],
+                ["Wysokość", "50mm"]
+            ]
+        },
+        {
+            name: "Wieszak O4",
+            images: ["o4.webp"],
+            description: "Klasyczna rama na np. ręczniki hotelowe, stabilnie utrzymująca grubą strukturę frotte.",
+            dimensions: [
+                ["Szerokość", "240mm"],
+                ["Wysokość", "50mm"]
+            ]
+        },
+        {
+            name: "Wieszak O5",
+            images: ["o5.webp"],
+            description: "Niskoprofilowy uchwyt do cienkich kocyków dziecięcych lub poszewek dekoracyjnych.",
+            dimensions: [
+                ["Szerokość", "240mm"],
+                ["Wysokość", "30mm"]
+            ]
+        },
+        {
+            name: "Wieszak O6",
+            images: ["o6.webp"],
+            description: "Sztywna zawieszka do tekstyliów domowych o gładkiej strukturze, odporna na uszkodzenia.",
+            dimensions: [
+                ["Szerokość", "180mm"],
+                ["Wysokość", "40mm"]
+            ]
+        },
+        {
+            name: "Wieszak O7",
+            images: ["o7.webp"],
+            description: "Najmniejszy model uchwytu, dedykowany do ściereczek, mniejszych ręczników lub próbek materiałów.",
+            dimensions: [
+                ["Szerokość", "160mm"],
+                ["Wysokość", "15mm"]
+            ]
+        }
+    ];
+
+
+    const spools = [
+        {
+            name: "Szpula 1",
+            images: ["sz11.webp", "sz12.webp"],
+            description: "Uniwersalna szpula do nawoju lamówek, tasiemek wykończeniowych oraz sznurków do koców.",
+            dimensions: [
+                ["Średnica zewnętrzna", "85mm"],
+                ["Średnica wewnętrzna", "65mm"],
+                ["Szerokość ringu", "40mm"]
+            ]
+        },
+        {
+            name: "Szpula 2",
+            images: ["sz21.webp", "sz22.webp"],
+            description: "Model z wąskim ringiem, ułatwiający precyzyjne nawijanie nici szwalniczych i gum pasmanteryjnych.",
+            dimensions: [
+                ["Średnica zewnętrzna", "85mm"],
+                ["Średnica wewnętrzna", "65mm"],
+                ["Szerokość ringu", "25mm"]
+            ]
+        },
+        {
+            name: "Szpula 3",
+            images: ["sz31.webp", "sz32.webp"],
+            description: "Szpula z dużym rdzeniem, chroniąca delikatne taśmy ozdobne przed trwałym odkształceniem.",
+            dimensions: [
+                ["Średnica zewnętrzna", "85mm"],
+                ["Średnica wewnętrzna", "50mm"],
+                ["Szerokość ringu", "40mm"]
+            ]
+        },
+        {
+            name: "Szpula 4",
+            images: ["sz41.webp", "sz42.webp", "sz43.jpeg", "sz44.jpeg"],
+            description: "Wariant o dużej pojemności, zaprojektowany dla producentów nici i tasiemek do wykańczania ręczników.",
+            dimensions: [
+                ["Średnica zewnętrzna", "85mm"],
+                ["Średnica wewnętrzna", "45mm"],
+                ["Szerokość ringu", "40mm"]
+            ]
+        },
+        {
+            name: "Szpula 5",
+            images: ["sz51.webp", "sz52.webp"],
+            description: "Przemysłowa czarna szpula do ciężkich sznurów technicznych i grubych nici tapicerskich.",
+            dimensions: [
+                ["Średnica zewnętrzna", "180mm"]
+            ]
+        },
+        {
+            name: "Szpula 6 P125",
+            images: ["sz61.webp", "sz62.webp"],
+            description: "Standardowa szpula techniczna P125 do maszynowego nawoju materiałów pasmanteryjnych.",
+            dimensions: [
+                ["Średnica zewnętrzna", "125mm"]
+            ]
+        },
+        {
+            name: "Szpula 7 P100",
+            images: ["sz71.webp", "sz72.webp"],
+            description: "Wytrzymały model P100, idealny do przechowywania i transportu taśm poliestrowych.",
+            dimensions: [
+                ["Średnica zewnętrzna", "100mm"]
+            ]
+        },
+        {
+            name: "Szpula 8",
+            images: ["sz81.webp", "sz82.webp"],
+            description: "Biała szpula o gładkich krawędziach, bezpieczna dla satynowych wstążek i jedwabnych tasiemek.",
+            dimensions: [
+                ["Średnica zewnętrzna", "135mm"],
+                ["Średnica wewnętrzna", "58mm"],
+                ["Szerokość ringu", "28mm"]
+            ]
+        },
+        {
+            name: "Szpula 9",
+            images: ["sz91.webp", "sz92.webp"],
+            description: "Kompaktowa szpula pasmanteryjna, sprawdzająca się w sprzedaży detalicznej i hurtowej.",
+            dimensions: [
+                ["Średnica zewnętrzna", "115mm"],
+                ["Średnica wewnętrzna", "58mm"],
+                ["Szerokość ringu", "18mm"]
+            ]
+        }
+    ];
+
+
+    const rings = [
+        {
+            name: "Ring 10",
+            images: ["r101.webp", "r102.webp"],
+            dimensions: [
+                ["Średnica", "58mm"],
+                ["Szerokość", "18mm"]
+            ]
+        },
+        {
+            name: "Ring 11",
+            images: ["r111.webp", "r112.webp"],
+            dimensions: [
+                ["Średnica", "58mm"],
+                ["Szerokość", "28mm"]
+            ]
+        }
+    ];
+
+
+    // ========================================
+    // GENEROWANIE GALERII
+    // ========================================
+
+    function createGallery(images, productName) {
+
+        const id = "gallery-" + Math.random().toString(36).slice(2, 10);
+
+        const slides = images.map((image, index) => `
+            <div class="carousel-item">
+                <img
+                    src="static/${image}"
+                    alt="${productName} - zdjęcie ${index + 1}"
+                    loading="lazy">
+            </div>
+        `).join("");
+
+        const controls = images.length > 1 ? `
+            <button type="button"
+                    data-prev
+                    aria-label="Poprzednie zdjęcie"
+                    class="btn btn-circle btn-sm absolute left-2 top-1/2 -translate-y-1/2 z-10 gallery-button">
+                ❮
+            </button>
+
+            <button type="button"
+                    data-next
+                    aria-label="Następne zdjęcie"
+                    class="btn btn-circle btn-sm absolute right-2 top-1/2 -translate-y-1/2 z-10 gallery-button">
+                ❯
+            </button>
+
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex gap-1">
+                ${images.map((_, index) => `
+                    <span data-dot="${index}"
+                          class="w-2 h-2 rounded-full bg-white/50 transition">
+                    </span>
+                `).join("")}
+            </div>
+        ` : "";
+
+        return `
+            <div class="relative rounded-2xl overflow-hidden bg-gray-900"
+                 data-gallery="${id}">
+
+                <div class="product-carousel carousel">
+                    ${slides}
+                </div>
+
+                ${controls}
+
+            </div>
+        `;
+    }
+
+
+    // ========================================
+    // GENEROWANIE WYMIARÓW
+    // ========================================
+
+    function createDimensions(dimensions) {
+
+        if (!dimensions || dimensions.length === 0) {
+            return "";
+        }
+
+        return `
+            <div class="mt-4 text-sm">
+                <p class="font-bold mb-2">Wymiary:</p>
+
+                <div class="grid gap-1">
+                    ${dimensions.map(([label, value]) => `
+                        <div class="flex justify-between gap-2">
+                            <span class="text-gray-400">${label}:</span>
+                            <b class="whitespace-nowrap">${value}</b>
+                        </div>
+                    `).join("")}
                 </div>
             </div>
-        </div>
-    </div>
-</div>
-<footer class="justify-content-center text-center p-12 bg-gray-950/50">
-    <p><strong>Firma Produkcyjno-Handlowa OLPLAST Grzegorz Szczepaniak</strong></p>
-    <p>Błażkowa 44a, 58-420 Lubawka (Dolny Śląsk)</p>
-    <p>Tel: +48 504 639 001</p>
-    <p>Email: olplast@vp.pl</p>
-</footer>
-</div>
-</div>
+        `;
+    }
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-        crossorigin="anonymous"></script>
+
+    // ========================================
+    // GENEROWANIE KART PRODUKTÓW
+    // ========================================
+
+    function createProductCard(product) {
+
+        return `
+            <article class="card product-card shadow-lg rounded-2xl overflow-hidden">
+
+                <figure class="p-3 pb-0">
+                    ${createGallery(product.images, product.name)}
+                </figure>
+
+                <div class="card-body gap-1 p-5">
+
+                    <h3 class="text-xl font-bold">
+                        ${product.name}
+                    </h3>
+
+                    ${product.description ? `
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            ${product.description}
+                        </p>
+                    ` : ""}
+
+                    ${createDimensions(product.dimensions)}
+
+                </div>
+
+            </article>
+        `;
+    }
+
+
+    // ========================================
+    // RENDEROWANIE PRODUKTÓW
+    // ========================================
+
+    document.getElementById("hangers-grid").innerHTML =
+        hangers.map(createProductCard).join("");
+
+    document.getElementById("spools-grid").innerHTML =
+        spools.map(createProductCard).join("");
+
+    document.getElementById("rings-grid").innerHTML =
+        rings.map(createProductCard).join("");
+
+
+    // ========================================
+    // OBSŁUGA CAROUSELI
+    // ========================================
+
+    document.querySelectorAll("[data-gallery]").forEach(gallery => {
+
+        const carousel = gallery.querySelector(".product-carousel");
+
+        const prev = gallery.querySelector("[data-prev]");
+        const next = gallery.querySelector("[data-next]");
+
+        const dots = gallery.querySelectorAll("[data-dot]");
+
+        const getIndex = () => {
+            return Math.round(carousel.scrollLeft / carousel.clientWidth);
+        };
+
+        const updateDots = () => {
+
+            const activeIndex = getIndex();
+
+            dots.forEach((dot, index) => {
+
+                dot.classList.toggle(
+                    "bg-white",
+                    index === activeIndex
+                );
+
+                dot.classList.toggle(
+                    "bg-white/50",
+                    index !== activeIndex
+                );
+
+            });
+        };
+
+        const goTo = index => {
+
+            const count = carousel.children.length;
+
+            index = (index + count) % count;
+
+            carousel.scrollTo({
+                left: index * carousel.clientWidth,
+                behavior: "smooth"
+            });
+
+        };
+
+        if (prev && next) {
+
+            prev.addEventListener("click", () => {
+                goTo(getIndex() - 1);
+            });
+
+            next.addEventListener("click", () => {
+                goTo(getIndex() + 1);
+            });
+
+            dots.forEach((dot, index) => {
+                dot.addEventListener("click", () => {
+                    goTo(index);
+                });
+            });
+
+            carousel.addEventListener("scroll", updateDots, {
+                passive: true
+            });
+
+            window.addEventListener("resize", updateDots);
+
+            updateDots();
+
+        }
+
+    });
+
+
+    // ========================================
+    // ZAMYKANIE MENU MOBILNEGO PO WYBORZE
+    // ========================================
+
+    document.querySelectorAll(".mobile-menu a[href^='#']").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            const dropdown = link.closest(".dropdown");
+
+            if (dropdown) {
+                document.activeElement.blur();
+            }
+
+        });
+
+    });
+
+</script>
+
 </body>
 </html>
